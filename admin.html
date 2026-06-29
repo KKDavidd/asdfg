@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Vezérlőpult – E-Sport</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrapper wrapper-small" id="loginBox">
+    <div class="panel">
+        <h1>Admin <span class="highlight">belépés</span></h1>
+        <form id="adminForm">
+            <div class="form-group">
+                <label>Email-cím</label>
+                <input type="email" id="aEmail" required autocomplete="username">
+            </div>
+            <div class="form-group">
+                <label>Jelszó</label>
+                <input type="password" id="aPass" required autocomplete="current-password">
+            </div>
+            <button type="submit">Belépés</button>
+        </form>
+        <div id="loginStatus" class="status-msg error"></div>
+    </div>
+</div>
+
+<div class="wrapper hidden" id="dashBox">
+    <div class="panel">
+        <div class="admin-header-layout">
+            <h1>Vezérlő<span class="highlight">pult</span></h1>
+            <div class="header-buttons">
+                <button id="massEmailBtn" class="btn-action">Email küldés</button>
+                <button id="profileBtn" class="btn-profile">Profil</button>
+                <button id="logoutBtn" class="btn-danger">Kijelentkezés</button>
+            </div>
+        </div>
+
+        <h2>Beérkezett jelentkezések</h2>
+
+        <div id="dataList"></div>
+    </div>
+</div>
+
+<div id="emailModal" class="modal-overlay hidden">
+    <div class="modal-content">
+        <h3>Kapitány elérhetősége</h3>
+        <p id="modalEmailText"></p>
+        <button id="modalCloseBtn" class="btn-next">Bezárás</button>
+    </div>
+</div>
+
+<div id="profileModal" class="modal-overlay hidden">
+    <div class="modal-content">
+        <h3>Admin profil</h3>
+        <p>Bejelentkezve mint:</p>
+        <p id="profileEmailText" class="profile-email-highlight"></p>
+        <button id="resetPasswordBtn" class="btn-next">Jelszó-visszaállító email küldése</button>
+        <div id="profileStatusMsg" class="status-msg"></div>
+        <button id="closeProfileBtn" class="btn-danger" style="margin-top:12px;">Bezárás</button>
+    </div>
+</div>
+
+<div id="composerModal" class="modal-overlay hidden">
+    <div class="modal-content composer-content">
+        <h3>Csoportos üzenet</h3>
+
+        <div class="radio-group">
+            <label class="radio-option">
+                <input type="radio" name="targetType" value="selected" checked>
+                <span>Kijelölt csapatok</span>
+            </label>
+            <label class="radio-option">
+                <input type="radio" name="targetType" value="game">
+                <span>Játék alapján</span>
+            </label>
+        </div>
+
+        <div id="gameSelectGroup" class="form-group hidden">
+            <label>Célzott játék</label>
+            <select id="targetGame">
+                <option value="CS2">Counter-Strike 2</option>
+                <option value="League of Legends">League of Legends</option>
+                <option value="Valorant">Valorant</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Tárgy</label>
+            <input type="text" id="emailSubject" required>
+        </div>
+
+        <div class="form-group">
+            <label>Üzenet (HTML engedélyezett)</label>
+            <textarea id="emailBody" rows="6" required></textarea>
+        </div>
+
+        <button id="sendMassEmailBtn" class="btn-action">Levél küldése</button>
+        <div id="composerStatus" class="status-msg"></div>
+        <button id="closeComposerBtn" class="btn-danger">Mégse</button>
+    </div>
+</div>
+
+<script type="module" src="admin.js"></script>
+</body>
+</html>
